@@ -1,0 +1,662 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Examen ISO + Testing de Software · 60 preguntas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #f0f4f8 0%, #e2e9f0 100%);
+            padding: 2rem 1.5rem;
+            color: #1a2c3e;
+        }
+        .container {
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+
+        /* tarjeta de resumen */
+        .summary-card {
+            background: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.12);
+            margin-bottom: 2.5rem;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .summary-title {
+            background: #1e466e;
+            color: white;
+            padding: 1.2rem 2rem;
+            font-size: 1.6rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .summary-title span {
+            font-size: 2rem;
+        }
+        .summary-text {
+            padding: 1.8rem 2rem;
+            background: #fefefe;
+        }
+        .summary-text p {
+            margin-bottom: 1rem;
+            line-height: 1.5;
+            font-size: 1rem;
+            color: #1f3b4c;
+        }
+        .summary-text h4 {
+            font-size: 1.2rem;
+            margin: 1.2rem 0 0.6rem 0;
+            color: #1e466e;
+            border-left: 4px solid #2c7da0;
+            padding-left: 0.8rem;
+        }
+        .summary-text ul {
+            margin: 0.5rem 0 1rem 2rem;
+        }
+        .summary-text li {
+            margin: 0.4rem 0;
+            line-height: 1.45;
+        }
+        .badge-section {
+            display: inline-block;
+            background: #1e466e20;
+            color: #1e466e;
+            padding: 0.2rem 0.8rem;
+            border-radius: 2rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+
+        /* grilla de preguntas */
+        .questions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(600px, 1fr));
+            gap: 1.6rem;
+            margin-top: 1rem;
+        }
+        .question-card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            padding: 1.2rem 1.5rem;
+            transition: all 0.1s ease;
+            border: 1px solid #e2edf2;
+        }
+        .question-card:hover {
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+        }
+        .question-header {
+            display: flex;
+            align-items: baseline;
+            gap: 0.6rem;
+            margin-bottom: 0.8rem;
+            flex-wrap: wrap;
+        }
+        .q-num {
+            background: #eef2f7;
+            border-radius: 2rem;
+            padding: 0.2rem 0.7rem;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: #1e466e;
+        }
+        .q-tag {
+            font-size: 0.7rem;
+            background: #d4e3ed;
+            border-radius: 2rem;
+            padding: 0.2rem 0.7rem;
+            font-weight: 600;
+        }
+        .question-text {
+            font-weight: 700;
+            font-size: 1rem;
+            line-height: 1.4;
+            margin-bottom: 1rem;
+            color: #0a2e3f;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            margin-bottom: 1rem;
+        }
+        .opt {
+            display: flex;
+            align-items: baseline;
+            gap: 0.6rem;
+            font-size: 0.9rem;
+            padding: 0.3rem 0;
+            cursor: pointer;
+            border-radius: 0.6rem;
+        }
+        .opt:hover {
+            background: #f0f5f9;
+        }
+        .opt input {
+            transform: scale(1);
+            margin-top: 0.2rem;
+            accent-color: #2c7da0;
+            cursor: pointer;
+        }
+        .status {
+            margin-top: 0.6rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding-top: 0.4rem;
+            border-top: 1px solid #e0edf2;
+        }
+        .status-correct {
+            color: #1e7e34;
+        }
+        .status-incorrect {
+            color: #c0392b;
+        }
+        .reset-button {
+            background: #1e466e;
+            border: none;
+            color: white;
+            padding: 0.7rem 1.8rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 3rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin: 0 0 1.5rem auto;
+            display: inline-block;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .reset-button:hover {
+            background: #0e2f4a;
+        }
+        footer {
+            margin-top: 2rem;
+            background: #dce8f0;
+            padding: 1.2rem;
+            border-radius: 1.2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #1e466e;
+            font-weight: 500;
+        }
+        @media (max-width: 750px) {
+            .questions-grid {
+                grid-template-columns: 1fr;
+            }
+            .summary-title {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Tarjeta resumen: ISO + Testing teoría -->
+    <div class="summary-card">
+        <div class="summary-title">
+            <span>📐🧪</span> ISO 25000 / 29119 + Fundamentos de pruebas de software
+        </div>
+        <div class="summary-text">
+            <p><span class="badge-section">📘 PARTE 1 · NORMAS ISO (preguntas 1-20)</span> Estándares de calidad y testing: familia <strong>ISO/IEC 25000 (SQuaRE)</strong>, modelo de calidad ISO 25010, evaluación ISO 25040, métricas 25022/25023, división de requisitos 2503n, medición 2502n, y el estándar de pruebas <strong>ISO/IEC 29119</strong>. Se incluyen diferencias clave entre evaluación de calidad y pruebas dinámicas.</p>
+            <p><span class="badge-section">⚙️ PARTE 2 · TEORÍA DE TESTING (preguntas 21-60)</span> Conceptos fundamentales: definiciones de MYE e ISTQB, objetivos de las pruebas, principios (paradoja del pesticida, agrupación de defectos, pruebas exhaustivas imposibles), niveles (unidad, integración, sistema, aceptación), técnicas estructurales (caja blanca) y funcionales, planificación, estrategias, estimación (puntos función, planning poker), ambiente de pruebas (aislamiento, control de cambios, administración dedicada) y buenas prácticas. Basado en material de ingeniería de calidad.</p>
+            <h4>📌 Contenido evaluado</h4>
+            <ul>
+                <li><strong>ISO:</strong> 25010, 25040, 29119, divisiones 2500n a 2504n, ISO 9126, ISO 25020, ISO 25021, ISO 25022, ISO 25023, ISO 25024, ISO 25030, ISO 25045.</li>
+                <li><strong>Testing general:</strong> definiciones (MYE vs ISTQB), principios ISTQB, niveles de prueba, caja blanca vs caja negra, plan maestro, estrategias de prueba, estimación (triángulo calidad), entorno de pruebas (características esenciales), roles (desarrolladores sin modificación, administrador exclusivo), pruebas de regresión, humo, rendimiento, aceptación.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div style="display: flex; justify-content: flex-end;">
+        <button id="resetBtn" class="reset-button">⟳ Reiniciar todas las respuestas</button>
+    </div>
+    <div class="resumen-container">
+    <div class="resumen-header">
+        <span>📘🧪🔍</span> Resumen extendido: Pruebas de Software + Normas ISO (Calidad & Testing)
+    </div>
+    <div class="resumen-body">
+
+        <!-- 1. Definiciones y enfoque -->
+        <h2>📌 1. ¿Qué son las pruebas de software?</h2>
+        <p>Las pruebas de software son un proceso sistemático de <strong>prevención, detección y corrección de defectos</strong>. Su objetivo es <strong>aportar calidad, reducir riesgos y generar confianza</strong> en el producto. No se trata de “demostrar que no hay errores”, sino de ejecutar el programa con la intención de encontrar fallos y aportar valor añadido.</p>
+        
+        <div class="grid-2col">
+            <div class="info-card"><strong>📖 Myers (MYE)</strong> Critica definiciones tradicionales como “demostrar que funciona” o “generar confianza”. Premisa: <span class="highlight">el software tiene errores</span> → probar es encontrar errores, no confirmar lo esperado. Las pruebas deben aportar valor añadido, elevar calidad y fiabilidad.</div>
+            <div class="info-card"><strong>🌍 ISTQB (International Software Testing Qualifications Board)</strong> Define pruebas como <em>“proceso que incluye actividades estáticas y dinámicas durante todo el ciclo de vida: planificación, preparación, evaluación de productos software para determinar que cumplen requisitos, detectar defectos y evaluar aptitud”</em>.</div>
+        </div>
+        <p><strong>Visión moderna del testing:</strong> No es solo verificación o validación, es <strong>pensar lo inimaginable</strong> y preparar los productos para escenarios extremos. Debe automatizarse para detectar efectos colaterales (regresiones).</p>
+
+        <h2>🎯 2. Objetivo principal y principios de las pruebas</h2>
+        <div class="grid-2col">
+            <div class="info-card"><strong>🎯 Objetivos</strong><br>✔ Aportar calidad al producto.<br>✔ Prevenir, detectar y corregir defectos.<br>✔ Reducir riesgos de fallos en producción.<br>✔ Proteger la reputación del equipo/organización.</div>
+            <div class="info-card"><strong>📐 Principios ISTQB</strong><br>1. Las pruebas muestran presencia de defectos (no su ausencia).<br>2. Pruebas exhaustivas imposibles.<br>3. Iniciar temprano (shift-left).<br>4. Agrupación de defectos.<br>5. Paradoja del pesticida (repetición pierde efectividad).<br>6. Dependencia del contexto.<br>7. Ausencia de errores no garantiza éxito del sistema.</div>
+        </div>
+
+        <h2>🏗️ 3. Niveles de pruebas (jerarquía)</h2>
+        <div class="grid-2col">
+            <div class="info-card"><strong>🔹 Unitarias (desarrollador)</strong> – componente individual. Enfoque caja blanca (estructura interna).</div>
+            <div class="info-card"><strong>🔸 Integración</strong> – verifica interfaces entre componentes, SO, hardware, sistemas externos.</div>
+            <div class="info-card"><strong>🔹 Sistema</strong> – ejercicio profundo del sistema completo, subsistemas e interfaces externas.</div>
+            <div class="info-card"><strong>🔸 Aceptación</strong> – realizada por clientes/usuarios. Valida criterios de aceptación del negocio.</div>
+        </div>
+
+        <h2>🛠️ 4. Técnicas y tipos de pruebas</h2>
+        <div class="grid-2col">
+            <div class="info-card"><strong>📐 Técnicas estructurales (caja blanca)</strong><br>Analizan código, lógica, rutas. Ejemplos: cobertura de sentencias, cobertura de decisiones, cobertura de condiciones. Encuentran errores lógicos ocultos.</div>
+            <div class="info-card"><strong>⚙️ Tipos comunes</strong><br>✔ Funcionales (verifican requisitos).<br>✔ No funcionales: rendimiento, carga, tensión, seguridad, usabilidad.<br>✔ Regresión (detecta efectos colaterales).<br>✔ Humo (smoke) y sanidad.</div>
+        </div>
+
+        <h2>📋 5. Planificación y estrategia de pruebas</h2>
+        <p>La <strong>planificación</strong> define la estrategia, responsables, tiempos, recursos y casos de prueba. Se elabora un <strong>plan de pruebas maestro</strong> que especifica cómo, cuándo, dónde y quién prueba, gestiona trazabilidad de requisitos y mide avance. Las <strong>entradas</strong> incluyen: necesidades de negocio, criterios de aceptación, especificaciones de requisitos, casos de uso, diseño técnico.</p>
+        <div class="grid-2col">
+            <div class="info-card"><strong>🗺️ Estrategias de pruebas</strong><br>• Analítica (basada en riesgos).<br>• Basada en modelos (diagramas de estado).<br>• Estándar (sigue ISO 29119).<br>• Dinámica (ágil).<br>• Consultiva (opinión de stakeholders).</div>
+            <div class="info-card"><strong>⏱️ Estimación de pruebas</strong><br>Métodos: juicio experto, analogía, puntos función, planning poker, Delphi, tres puntos. El <em>triángulo de calidad</em> (alcance-tiempo-costo-recursos) impacta directamente en la cobertura de pruebas.</div>
+        </div>
+
+        <h2>🖥️ 6. Ambiente de pruebas (entorno de testing)</h2>
+        <p>Un entorno de pruebas es un <strong>espacio seguro y aislado</strong> de producción y desarrollo, donde los fallos no tienen repercusión. Debe ser lo más similar posible a producción.</p>
+        <div class="grid-2col">
+            <div class="info-card"><strong>✅ Características esenciales</strong><br>• Computador distinto al del desarrollador.<br>• Nombres de dominio distintos a producción (no IP).<br>• Mismas versiones de SO, BD, middleware.<br>• Réplica de todos los componentes interoperables.<br>• Herramientas de gestión en servidor separado.<br>• Control de versiones y cambios estricto.<br>• Solo el administrador despliega versiones.<br>• Desarrolladores <strong>sin privilegios de modificación</strong>.<br>• No se usan IDEs o herramientas de desarrollo.</div>
+            <div class="info-card"><strong>⚠️ Consecuencias de mal ambiente</strong><br>➜ Cambios no informados invalidan ciclos de prueba.<br>➜ Configuraciones distintas causan falsos positivos/negativos.<br>➜ Pérdida de trazabilidad y credibilidad en los resultados.</div>
+        </div>
+
+        <h2>📏 7. Normas ISO de calidad y pruebas (detalle ampliado)</h2>
+        <p>El estándar de pruebas dinámicas es <strong>ISO/IEC/IEEE 29119</strong> (procesos, técnicas, documentación). La familia <strong>ISO/IEC 25000 (SQuaRE)</strong> se enfoca en la calidad del producto software. A continuación se desglosan las divisiones y normas clave:</p>
+        
+        <table class="table-iso">
+            <thead><tr><th>División/Norma</th><th>Propósito</th></tr></thead>
+            <tbody>
+                <tr><td><span class="badge">ISO/IEC 25010</span></td><td>Modelo de calidad del producto (funcionalidad, fiabilidad, usabilidad, eficiencia, mantenibilidad, portabilidad) + calidad en uso (eficacia, satisfacción, contexto). Vigente.</td></tr>
+                <tr><td><span class="badge">ISO 9126</span></td><td>Antecesora de 25010 (reemplazada). Estableció el modelo jerárquico de características/subcaracterísticas.</td></tr>
+                <tr><td><span class="badge">ISO/IEC 25040</span></td><td>Proceso de evaluación de la calidad del software (5 fases: establecer requisitos, especificar, diseñar, ejecutar, concluir). Evalúa el nivel de calidad alcanzado.</td></tr>
+                <tr><td><span class="badge">ISO/IEC 29119</span></td><td>Estándar internacional para pruebas de software (testing dinámico y estático): procesos organizacionales, de gestión y dinámicos.</td></tr>
+                <tr><td><span class="badge">2500n (Gestión)</span></td><td>Marco general, terminología y arquitectura de la familia SQuaRE. ISO 25000 y 25001.</td></tr>
+                <tr><td><span class="badge">2501n (Modelos)</span></td><td>Modelos de calidad: ISO 25010 (producto/sistema) e ISO 25012 (calidad de datos).</td></tr>
+                <tr><td><span class="badge">2502n (Medición)</span></td><td>Métricas y elementos base. ISO 25020 (referencia), 25021 (elementos base), 25022 (calidad en uso), 25023 (calidad interna/externa), 25024 (calidad de datos).</td></tr>
+                <tr><td><span class="badge">2503n (Requisitos)</span></td><td>ISO 25030 – Recomendaciones para especificar requisitos de calidad.</td></tr>
+                <tr><td><span class="badge">2504n (Evaluación)</span></td><td>ISO 25040 (proceso general), ISO 25045 (módulo de recuperabilidad), ISO 25041 (guía para evaluación).</td></tr>
+            </tbody>
+        </table>
+        <p><strong>🔁 Diferencia fundamental:</strong> La <strong>evaluación de calidad (ISO 25040)</strong> juzga el nivel de calidad usando métricas y evidencias. Las <strong>pruebas (ISO 29119)</strong> generan esas evidencias (defectos, resultados de ejecución). Son complementarias, no equivalentes.</p>
+
+        <h2>📌 8. Otros estándares y buenas prácticas mencionados</h2>
+        <ul>
+            <li><strong>IEEE 829</strong> – Documentación de pruebas (plan de pruebas, casos, informes).</li>
+            <li><strong>IEEE 1008</strong> – Pruebas unitarias estandarizadas.</li>
+            <li><strong>ISO/IEC 14598</strong> – Evaluación de productos de software (antecesor parcial de 25040).</li>
+            <li><strong>BS 7925</strong> – Terminología de pruebas de software.</li>
+        </ul>
+
+        <h2>✅ 9. Conclusiones principales del material</h2>
+        <div class="grid-3col">
+            <div class="info-card"><strong>⬇️ Reduce riesgos</strong><br>Detecta defectos antes de producción, evita fallos costosos, protege la imagen de la empresa.</div>
+            <div class="info-card"><strong>⬆️ Mejora la calidad</strong><br>Aumenta fiabilidad, confianza y satisfacción del usuario. El testing es una inversión, no un gasto.</div>
+            <div class="info-card"><strong>📅 Planificación temprana</strong><br>Las pruebas deben iniciarse desde la fase de requisitos (shift-left). Ahorra tiempo, dinero y esfuerzo de corrección.</div>
+        </div>
+        <p>Además, se destaca que el <strong>ambiente de pruebas debe estar estrictamente controlado</strong>, y los desarrolladores no deben tener privilegios de modificación. La automatización de pruebas es clave para regresiones y acelerar ciclos.</p>
+
+        <hr>
+        <footer>
+            📚 Resumen basado en la presentación "Pruebas de Software" (Universidad Tecnológica de Lima Sur), estándares ISO/IEC 25000 (SQuaRE), ISO/IEC 29119, IEEE y fundamentos ISTQB. 
+            Contiene definiciones, niveles, técnicas, planificación, ambiente, normas ISO y diferencias clave entre evaluación y testing.
+        </footer>
+    </div>
+
+<div class="resumen-container">
+    <div class="resumen-header">
+        <span>📘🧪</span> Resumen ejecutivo: Pruebas de Software y Normas ISO
+    </div>
+    <div class="resumen-body">
+        <p><strong>El testing de software</strong> es un proceso sistemático de prevención, detección y corrección de defectos. Su objetivo es <strong>aportar calidad, reducir riesgos y generar confianza</strong> en el producto. No se trata de “demostrar que no hay errores”, sino de <strong>ejecutar el programa con la intención de encontrar fallos</strong> y aportar valor añadido.</p>
+
+        <h3>📌 Definiciones clave</h3>
+        <div class="grid-2col">
+            <div class="info-card"><strong>📖 Myers (MYE)</strong> Critica definiciones que buscan “demostrar que funciona”. Premisa: el software tiene errores → probar es encontrar errores, no confirmar lo esperado.</div>
+            <div class="info-card"><strong>🌍 ISTQB</strong> Proceso que abarca actividades <strong>estáticas y dinámicas</strong> durante todo el ciclo de vida: planificación, preparación, evaluación, detección de defectos y verificación de requisitos.</div>
+        </div>
+
+        <h3>🎯 Objetivos y principios de las pruebas</h3>
+        <ul>
+            <li><strong>Objetivo:</strong> mejorar la calidad, prevenir/ detectar/ corregir defectos, reducir riesgos de fallos en producción.</li>
+            <li><strong>Principios ISTQB:</strong> muestran presencia de defectos (no su ausencia), pruebas exhaustivas imposibles, iniciar temprano, agrupación de defectos, paradoja del pesticida (repetición pierde efectividad), contexto dependiente, ausencia de errores ≠ éxito del sistema.</li>
+        </ul>
+
+        <h3>🏗️ Niveles de pruebas</h3>
+        <div class="grid-2col">
+            <div class="info-card"><strong>🔹 Unitarias (desarrollador)</strong> – componente individual, estructuras internas (caja blanca).</div>
+            <div class="info-card"><strong>🔸 Integración</strong> – interfaces entre componentes, SO, hardware, otros sistemas.</div>
+            <div class="info-card"><strong>🔹 Sistema</strong> – ejercicio profundo del sistema completo y sus interacciones externas.</div>
+            <div class="info-card"><strong>🔸 Aceptación</strong> – realizada por clientes/usuarios, valida criterios de aceptación.</div>
+        </div>
+
+        <h3>📋 Planificación y estrategia</h3>
+        <p>La planificación define <strong>estrategia, responsables, tiempos, casos de prueba</strong>. El <strong>plan de pruebas maestro</strong> especifica cómo, cuándo, dónde y quién prueba, gestiona trazabilidad de requisitos y mide avance. Las estrategias incluyen enfoque analítico (basado en riesgos), estándar, dinámica o consultiva. La <strong>estimación</strong> (puntos función, planning poker, juicio experto) evita incumplimientos y omisiones.</p>
+
+        <h3>🖥️ Ambiente de pruebas (entorno ideal)</h3>
+        <ul>
+            <li><strong>Aislado</strong> de desarrollo y producción, nombres de dominio distintos.</li>
+            <li>Configuración <strong>similar a producción</strong> (SO, BD, middleware, versiones).</li>
+            <li><strong>Desarrolladores sin privilegios de modificación</strong>; solo el administrador despliega versiones.</li>
+            <li>Estricto control de cambios, herramientas de gestión de incidencias separadas.</li>
+            <li>No se utilizan IDEs ni herramientas de desarrollo; se replica fielmente el entorno productivo.</li>
+        </ul>
+
+        <h3>📏 Normas ISO de calidad y pruebas</h3>
+        <table class="table-normas">
+            <thead>
+                <tr><th>Norma / familia</th><th>Propósito principal</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><span class="badge-iso">ISO/IEC 25010</span></td><td>Modelo de calidad del producto (funcionalidad, fiabilidad, usabilidad, eficiencia, mantenibilidad, portabilidad). Vigente.</td></tr>
+                <tr><td><span class="badge-iso">ISO 9126</span></td><td>Antecesora de 25010 (reemplazada), estableció el modelo jerárquico de atributos de calidad.</td></tr>
+                <tr><td><span class="badge-iso">ISO/IEC 25040</span></td><td>Proceso de evaluación de la calidad del software (juzgar el nivel de calidad mediante métricas y evidencias).</td></tr>
+                <tr><td><span class="badge-iso">ISO/IEC 29119</span></td><td>Estándar internacional para pruebas de software (testing dinámico y estático): procesos, técnicas, documentación.</td></tr>
+                <tr><td><span class="badge-iso">ISO/IEC 2500n</span></td><td>División de gestión de la calidad – marco general y terminología.</td></tr>
+                <tr><td><span class="badge-iso">ISO/IEC 2501n</span></td><td>División de modelos de calidad (características/subcaracterísticas).</td></tr>
+                <tr><td><span class="badge-iso">ISO/IEC 2502n</span></td><td>División de medición: métricas para calidad en uso (25022), producto (25023), datos (25024), elementos base (25021).</td></tr>
+                <tr><td><span class="badge-iso">ISO/IEC 2503n</span></td><td>División de requisitos de calidad – ISO 25030 para especificar requisitos de calidad.</td></tr>
+                <tr><td><span class="badge-iso">ISO/IEC 2504n</span></td><td>División de evaluación de la calidad (incluye ISO 25040 e ISO 25045 para recuperabilidad).</td></tr>
+            </tbody>
+        </table>
+        <p><strong>Relación clave:</strong> las pruebas (ISO 29119) generan evidencias (defectos, resultados de ejecución) que alimentan la <strong>evaluación de calidad</strong> (ISO 25040), la cual emite un juicio sobre el nivel de calidad alcanzado. No son lo mismo, sino complementarias.</p>
+
+        <h3>✅ Conclusiones principales</h3>
+        <div class="grid-2col">
+            <div class="info-card"><strong>⬇️ Reduce riesgos</strong> – detecta defectos antes de producción, evita fallos costosos.</div>
+            <div class="info-card"><strong>⬆️ Mejora la calidad</strong> – aumenta fiabilidad, confianza y satisfacción del usuario.</div>
+            <div class="info-card"><strong>📅 Planificación temprana</strong> – las pruebas deben iniciarse desde la fase de requisitos, no al final.</div>
+            <div class="info-card"><strong>💡 Inversión, no gasto</strong> – el testing aporta valor añadido y protege la reputación.</div>
+        </div>
+        <hr>
+        <p style="font-size: 0.85rem; text-align: center; margin-top: 1rem;">📚 Resumen basado en estándares ISO/IEC 25000 (SQuaRE), ISO/IEC 29119, y fundamentos de pruebas de software (MYE, ISTQB).</p>
+    </div>
+
+    <main id="questionsContainer" class="questions-grid"></main>
+
+    <footer>
+        ✅ 60 preguntas – 20 sobre ISO (calidad y pruebas) + 40 teoría general de testing.  
+        Cada respuesta se guarda localmente. Las incorrectas muestran la opción correcta. Basado en estándares ISO/IEC 25000, 29119 y fundamentos ISTQB.
+    </footer>
+</div>
+<div class="resumen-container">
+    <div class="resumen-header">
+        <span>📘🧪🔍</span> Resumen extendido: Pruebas de Software + Normas ISO (Calidad & Testing)
+    </div>
+    <div class="resumen-body">
+
+        <!-- 1. Definiciones y enfoque -->
+        <h2>📌 1. ¿Qué son las pruebas de software?</h2>
+        <p>Las pruebas de software son un proceso sistemático de <strong>prevención, detección y corrección de defectos</strong>. Su objetivo es <strong>aportar calidad, reducir riesgos y generar confianza</strong> en el producto. No se trata de “demostrar que no hay errores”, sino de ejecutar el programa con la intención de encontrar fallos y aportar valor añadido.</p>
+        
+        <div class="grid-2col">
+            <div class="info-card"><strong>📖 Myers (MYE)</strong> Critica definiciones tradicionales como “demostrar que funciona” o “generar confianza”. Premisa: <span class="highlight">el software tiene errores</span> → probar es encontrar errores, no confirmar lo esperado. Las pruebas deben aportar valor añadido, elevar calidad y fiabilidad.</div>
+            <div class="info-card"><strong>🌍 ISTQB (International Software Testing Qualifications Board)</strong> Define pruebas como <em>“proceso que incluye actividades estáticas y dinámicas durante todo el ciclo de vida: planificación, preparación, evaluación de productos software para determinar que cumplen requisitos, detectar defectos y evaluar aptitud”</em>.</div>
+        </div>
+        <p><strong>Visión moderna del testing:</strong> No es solo verificación o validación, es <strong>pensar lo inimaginable</strong> y preparar los productos para escenarios extremos. Debe automatizarse para detectar efectos colaterales (regresiones).</p>
+
+        <h2>🎯 2. Objetivo principal y principios de las pruebas</h2>
+        <div class="grid-2col">
+            <div class="info-card"><strong>🎯 Objetivos</strong><br>✔ Aportar calidad al producto.<br>✔ Prevenir, detectar y corregir defectos.<br>✔ Reducir riesgos de fallos en producción.<br>✔ Proteger la reputación del equipo/organización.</div>
+            <div class="info-card"><strong>📐 Principios ISTQB</strong><br>1. Las pruebas muestran presencia de defectos (no su ausencia).<br>2. Pruebas exhaustivas imposibles.<br>3. Iniciar temprano (shift-left).<br>4. Agrupación de defectos.<br>5. Paradoja del pesticida (repetición pierde efectividad).<br>6. Dependencia del contexto.<br>7. Ausencia de errores no garantiza éxito del sistema.</div>
+        </div>
+
+        <h2>🏗️ 3. Niveles de pruebas (jerarquía)</h2>
+        <div class="grid-2col">
+            <div class="info-card"><strong>🔹 Unitarias (desarrollador)</strong> – componente individual. Enfoque caja blanca (estructura interna).</div>
+            <div class="info-card"><strong>🔸 Integración</strong> – verifica interfaces entre componentes, SO, hardware, sistemas externos.</div>
+            <div class="info-card"><strong>🔹 Sistema</strong> – ejercicio profundo del sistema completo, subsistemas e interfaces externas.</div>
+            <div class="info-card"><strong>🔸 Aceptación</strong> – realizada por clientes/usuarios. Valida criterios de aceptación del negocio.</div>
+        </div>
+
+        <h2>🛠️ 4. Técnicas y tipos de pruebas</h2>
+        <div class="grid-2col">
+            <div class="info-card"><strong>📐 Técnicas estructurales (caja blanca)</strong><br>Analizan código, lógica, rutas. Ejemplos: cobertura de sentencias, cobertura de decisiones, cobertura de condiciones. Encuentran errores lógicos ocultos.</div>
+            <div class="info-card"><strong>⚙️ Tipos comunes</strong><br>✔ Funcionales (verifican requisitos).<br>✔ No funcionales: rendimiento, carga, tensión, seguridad, usabilidad.<br>✔ Regresión (detecta efectos colaterales).<br>✔ Humo (smoke) y sanidad.</div>
+        </div>
+
+        <h2>📋 5. Planificación y estrategia de pruebas</h2>
+        <p>La <strong>planificación</strong> define la estrategia, responsables, tiempos, recursos y casos de prueba. Se elabora un <strong>plan de pruebas maestro</strong> que especifica cómo, cuándo, dónde y quién prueba, gestiona trazabilidad de requisitos y mide avance. Las <strong>entradas</strong> incluyen: necesidades de negocio, criterios de aceptación, especificaciones de requisitos, casos de uso, diseño técnico.</p>
+        <div class="grid-2col">
+            <div class="info-card"><strong>🗺️ Estrategias de pruebas</strong><br>• Analítica (basada en riesgos).<br>• Basada en modelos (diagramas de estado).<br>• Estándar (sigue ISO 29119).<br>• Dinámica (ágil).<br>• Consultiva (opinión de stakeholders).</div>
+            <div class="info-card"><strong>⏱️ Estimación de pruebas</strong><br>Métodos: juicio experto, analogía, puntos función, planning poker, Delphi, tres puntos. El <em>triángulo de calidad</em> (alcance-tiempo-costo-recursos) impacta directamente en la cobertura de pruebas.</div>
+        </div>
+
+        <h2>🖥️ 6. Ambiente de pruebas (entorno de testing)</h2>
+        <p>Un entorno de pruebas es un <strong>espacio seguro y aislado</strong> de producción y desarrollo, donde los fallos no tienen repercusión. Debe ser lo más similar posible a producción.</p>
+        <div class="grid-2col">
+            <div class="info-card"><strong>✅ Características esenciales</strong><br>• Computador distinto al del desarrollador.<br>• Nombres de dominio distintos a producción (no IP).<br>• Mismas versiones de SO, BD, middleware.<br>• Réplica de todos los componentes interoperables.<br>• Herramientas de gestión en servidor separado.<br>• Control de versiones y cambios estricto.<br>• Solo el administrador despliega versiones.<br>• Desarrolladores <strong>sin privilegios de modificación</strong>.<br>• No se usan IDEs o herramientas de desarrollo.</div>
+            <div class="info-card"><strong>⚠️ Consecuencias de mal ambiente</strong><br>➜ Cambios no informados invalidan ciclos de prueba.<br>➜ Configuraciones distintas causan falsos positivos/negativos.<br>➜ Pérdida de trazabilidad y credibilidad en los resultados.</div>
+        </div>
+
+        <h2>📏 7. Normas ISO de calidad y pruebas (detalle ampliado)</h2>
+        <p>El estándar de pruebas dinámicas es <strong>ISO/IEC/IEEE 29119</strong> (procesos, técnicas, documentación). La familia <strong>ISO/IEC 25000 (SQuaRE)</strong> se enfoca en la calidad del producto software. A continuación se desglosan las divisiones y normas clave:</p>
+        
+        <table class="table-iso">
+            <thead><tr><th>División/Norma</th><th>Propósito</th></tr></thead>
+            <tbody>
+                <tr><td><span class="badge">ISO/IEC 25010</span></td><td>Modelo de calidad del producto (funcionalidad, fiabilidad, usabilidad, eficiencia, mantenibilidad, portabilidad) + calidad en uso (eficacia, satisfacción, contexto). Vigente.</td></tr>
+                <tr><td><span class="badge">ISO 9126</span></td><td>Antecesora de 25010 (reemplazada). Estableció el modelo jerárquico de características/subcaracterísticas.</td></tr>
+                <tr><td><span class="badge">ISO/IEC 25040</span></td><td>Proceso de evaluación de la calidad del software (5 fases: establecer requisitos, especificar, diseñar, ejecutar, concluir). Evalúa el nivel de calidad alcanzado.</td></tr>
+                <tr><td><span class="badge">ISO/IEC 29119</span></td><td>Estándar internacional para pruebas de software (testing dinámico y estático): procesos organizacionales, de gestión y dinámicos.</td></tr>
+                <tr><td><span class="badge">2500n (Gestión)</span></td><td>Marco general, terminología y arquitectura de la familia SQuaRE. ISO 25000 y 25001.</td></tr>
+                <tr><td><span class="badge">2501n (Modelos)</span></td><td>Modelos de calidad: ISO 25010 (producto/sistema) e ISO 25012 (calidad de datos).</td></tr>
+                <tr><td><span class="badge">2502n (Medición)</span></td><td>Métricas y elementos base. ISO 25020 (referencia), 25021 (elementos base), 25022 (calidad en uso), 25023 (calidad interna/externa), 25024 (calidad de datos).</td></tr>
+                <tr><td><span class="badge">2503n (Requisitos)</span></td><td>ISO 25030 – Recomendaciones para especificar requisitos de calidad.</td></tr>
+                <tr><td><span class="badge">2504n (Evaluación)</span></td><td>ISO 25040 (proceso general), ISO 25045 (módulo de recuperabilidad), ISO 25041 (guía para evaluación).</td></tr>
+            </tbody>
+        </table>
+        <p><strong>🔁 Diferencia fundamental:</strong> La <strong>evaluación de calidad (ISO 25040)</strong> juzga el nivel de calidad usando métricas y evidencias. Las <strong>pruebas (ISO 29119)</strong> generan esas evidencias (defectos, resultados de ejecución). Son complementarias, no equivalentes.</p>
+
+        <h2>📌 8. Otros estándares y buenas prácticas mencionados</h2>
+        <ul>
+            <li><strong>IEEE 829</strong> – Documentación de pruebas (plan de pruebas, casos, informes).</li>
+            <li><strong>IEEE 1008</strong> – Pruebas unitarias estandarizadas.</li>
+            <li><strong>ISO/IEC 14598</strong> – Evaluación de productos de software (antecesor parcial de 25040).</li>
+            <li><strong>BS 7925</strong> – Terminología de pruebas de software.</li>
+        </ul>
+
+        <h2>✅ 9. Conclusiones principales del material</h2>
+        <div class="grid-3col">
+            <div class="info-card"><strong>⬇️ Reduce riesgos</strong><br>Detecta defectos antes de producción, evita fallos costosos, protege la imagen de la empresa.</div>
+            <div class="info-card"><strong>⬆️ Mejora la calidad</strong><br>Aumenta fiabilidad, confianza y satisfacción del usuario. El testing es una inversión, no un gasto.</div>
+            <div class="info-card"><strong>📅 Planificación temprana</strong><br>Las pruebas deben iniciarse desde la fase de requisitos (shift-left). Ahorra tiempo, dinero y esfuerzo de corrección.</div>
+        </div>
+        <p>Además, se destaca que el <strong>ambiente de pruebas debe estar estrictamente controlado</strong>, y los desarrolladores no deben tener privilegios de modificación. La automatización de pruebas es clave para regresiones y acelerar ciclos.</p>
+
+        <hr>
+        <footer>
+            📚 Resumen basado en la presentación "Pruebas de Software" (Universidad Tecnológica de Lima Sur), estándares ISO/IEC 25000 (SQuaRE), ISO/IEC 29119, IEEE y fundamentos ISTQB. 
+            Contiene definiciones, niveles, técnicas, planificación, ambiente, normas ISO y diferencias clave entre evaluación y testing.
+        </footer>
+    </div>
+
+<script>
+    // ----------------------------------------------
+    // 20 PREGUNTAS DE NORMAS ISO (preguntas 1 al 20)
+    // ----------------------------------------------
+    const isoQuestions = [
+        { text: "¿Cuál es la norma principal actualmente vigente que define el modelo de calidad del producto software (características y subcaracterísticas)?", options: ["ISO 9126", "ISO/IEC 25010", "ISO/IEC 29119", "ISO/IEC 25040"], correct: "B" },
+        { text: "¿Qué norma de la familia SQuaRE especifica el proceso de evaluación de la calidad del producto software (cómo evaluar la calidad)?", options: ["ISO/IEC 25020", "ISO/IEC 25030", "ISO/IEC 25040", "ISO/IEC 25045"], correct: "C" },
+        { text: "¿Cuál es el estándar internacional para procesos de pruebas de software dinámicas (testing) y estáticas?", options: ["ISO/IEC 25000", "ISO/IEC 9126", "ISO/IEC 25010", "ISO/IEC/IEEE 29119"], correct: "D" },
+        { text: "¿Qué división de la familia ISO/IEC 25000 se encarga de los MODELOS DE CALIDAD (características como funcionalidad, fiabilidad, usabilidad)?", options: ["ISO/IEC 2500n", "ISO/IEC 2501n", "ISO/IEC 2502n", "ISO/IEC 2503n"], correct: "B" },
+        { text: "¿Qué norma de la división 2502n define específicamente las métricas para medir la CALIDAD EN USO (eficacia, satisfacción, contexto)?", options: ["ISO/IEC 25021", "ISO/IEC 25022", "ISO/IEC 25023", "ISO/IEC 25024"], correct: "B" },
+        { text: "¿Cuál fue la norma antecesora de la ISO/IEC 25010, hoy reemplazada, que introdujo el modelo jerárquico de calidad?", options: ["ISO 9001", "ISO/IEC 12207", "ISO 9126", "ISO/IEC 15504"], correct: "C" },
+        { text: "¿Qué división de la ISO/IEC 25000 ayuda a especificar los REQUISITOS DE CALIDAD que debe cumplir un software?", options: ["ISO/IEC 2500n", "ISO/IEC 2501n", "ISO/IEC 2502n", "ISO/IEC 2503n"], correct: "D" },
+        { text: "¿Cuál es la norma que proporciona un MODELO DE REFERENCIA DE MEDICIÓN de la calidad (directrices para crear métricas)?", options: ["ISO/IEC 25020", "ISO/IEC 25021", "ISO/IEC 25022", "ISO/IEC 25023"], correct: "A" },
+        { text: "¿Qué división de la familia SQuaRE establece el marco general, la gestión y la terminología para todo el sistema de calidad?", options: ["ISO/IEC 2500n", "ISO/IEC 2501n", "ISO/IEC 2502n", "ISO/IEC 2504n"], correct: "A" },
+        { text: "¿Qué norma de la división 2502n se enfoca en métricas para la CALIDAD INTERNA Y EXTERNA del producto software (fiabilidad, mantenibilidad, etc.)?", options: ["ISO/IEC 25022", "ISO/IEC 25023", "ISO/IEC 25024", "ISO/IEC 25025"], correct: "B" },
+        { text: "Diferencia fundamental entre la evaluación de calidad (ISO 25040) y las pruebas de software (ISO 29119):", options: ["La evaluación solo se hace al final; las pruebas al inicio", "La evaluación juzga el nivel de calidad mediante métricas; las pruebas buscan detectar defectos ejecutando el software", "La evaluación es solo para requisitos no funcionales; las pruebas solo para funcionales", "Son sinónimos"], correct: "B" },
+        { text: "¿Qué norma de la división 2504n define un MÓDULO DE EVALUACIÓN específico para medir la recuperabilidad (recoverability) del sistema?", options: ["ISO/IEC 25040", "ISO/IEC 25041", "ISO/IEC 25042", "ISO/IEC 25045"], correct: "D" },
+        { text: "¿Cuál es el propósito de la ISO/IEC 25030 dentro de la división 2503n?", options: ["Definir métricas de calidad en uso", "Establecer el proceso de evaluación", "Proporcionar recomendaciones para definir requisitos de calidad", "Medir la mantenibilidad del código"], correct: "C" },
+        { text: "¿Qué división de la ISO/IEC 25000 se ocupa de la MEDICIÓN DE LA CALIDAD (métricas, elementos de medida, modelos de medición)?", options: ["ISO/IEC 2500n", "ISO/IEC 2501n", "ISO/IEC 2502n", "ISO/IEC 2504n"], correct: "C" },
+        { text: "¿Qué norma complementa a la ISO/IEC 25012 ofreciendo métricas específicas para medir la CALIDAD DE LOS DATOS?", options: ["ISO/IEC 25020", "ISO/IEC 25021", "ISO/IEC 25023", "ISO/IEC 25024"], correct: "D" },
+        { text: "¿Cuáles son las cinco fases del proceso de evaluación según la ISO/IEC 25040?", options: ["Planificar, diseñar, ejecutar, reportar, cerrar", "Establecer requisitos, especificar, diseñar, ejecutar, concluir", "Analizar, modelar, probar, validar, entregar", "Definir, medir, analizar, mejorar, controlar"], correct: "B" },
+        { text: "¿Qué norma define los ELEMENTOS BASE DE MEDIDA (métricas atómicas) que se combinan para crear métricas complejas?", options: ["ISO/IEC 25020", "ISO/IEC 25021", "ISO/IEC 25022", "ISO/IEC 25023"], correct: "B" },
+        { text: "¿Qué división de la familia SQuaRE contiene la norma ISO/IEC 25040 (Evaluación de la calidad)?", options: ["ISO/IEC 2500n", "ISO/IEC 2501n", "ISO/IEC 2502n", "ISO/IEC 2504n"], correct: "D" },
+        { text: "De acuerdo con el modelo de calidad ISO/IEC 25010, ¿qué característica mide la capacidad del software para mantener su nivel de rendimiento bajo condiciones normales y ante fallos?", options: ["Funcionalidad", "Usabilidad", "Fiabilidad", "Eficiencia"], correct: "C" },
+        { text: "Relación correcta entre las pruebas de software (ISO 29119) y la evaluación de la calidad (ISO 25040):", options: ["Son lo mismo, solo cambia el nombre", "Las pruebas son una técnica que aporta evidencias para la evaluación", "La evaluación es un tipo de prueba dinámica", "No tienen ninguna relación"], correct: "B" }
+    ];
+
+    // --------------------------------------------------------------
+    // 40 PREGUNTAS DE TEORÍA GENERAL DE PRUEBAS DE SOFTWARE
+    // Combinación de preguntas extraídas del material + nuevas específicas
+    // --------------------------------------------------------------
+    const theoryQuestions = [
+        // Bloque fundamentos y definiciones (preg 21-30 aprox)
+        { text: "Según Myers (MYE), ¿cuál es la premisa fundamental que debe tenerse al realizar pruebas de software?", options: ["El software es perfecto si se desarrolla correctamente", "El software tiene errores, por lo tanto las pruebas buscan encontrarlos", "Las pruebas solo deben hacerse al final del desarrollo", "Las pruebas demuestran que no hay errores"], correct: "B" },
+        { text: "Según ISTQB, ¿qué tipo de actividades incluye el proceso de pruebas de software?", options: ["Solo actividades dinámicas (ejecución)", "Solo actividades estáticas (revisiones)", "Actividades tanto estáticas como dinámicas", "Solo actividades de planificación"], correct: "C" },
+        { text: "¿Cuál de los siguientes NO es un principio de las pruebas de software reconocido por ISTQB?", options: ["Las pruebas muestran la presencia de defectos", "Es posible realizar pruebas exhaustivas", "Los defectos tienden a agruparse", "Las pruebas deben iniciarse temprano"], correct: "B" },
+        { text: "¿Qué establece la 'paradoja del pesticida' en el contexto de pruebas de software?", options: ["Las pruebas deben ejecutarse solo una vez", "Repetir las mismas pruebas repetidamente hace que pierdan efectividad para encontrar nuevos defectos", "Los insectos son un problema en los ambientes de prueba", "Las pruebas automatizadas nunca fallan"], correct: "B" },
+        { text: "¿Cuál es el objetivo PRINCIPAL de las pruebas de software según el enfoque moderno de calidad?", options: ["Demostrar que el software no tiene errores", "Aportar calidad, detectar defectos y reducir riesgos", "Reemplazar la documentación técnica", "Acelerar el desarrollo a costa de calidad"], correct: "B" },
+        { text: "Las pruebas unitarias (de desarrollador) se centran en:", options: ["Verificar el sistema completo", "Probar componentes individuales tras su construcción", "Validar la interacción entre módulos", "Pruebas de aceptación con usuarios"], correct: "B" },
+        { text: "¿Qué nivel de pruebas verifica las interfaces entre componentes, sistemas operativos, hardware y otros sistemas?", options: ["Pruebas unitarias", "Pruebas de integración", "Pruebas de sistema", "Pruebas de aceptación"], correct: "B" },
+        { text: "¿Quién es típicamente responsable de las pruebas de aceptación?", options: ["El desarrollador", "El tester de automatización", "El cliente o usuario final", "El administrador de BD"], correct: "C" },
+        { text: "¿Qué técnica de pruebas examina el comportamiento interno del software (código, lógica, rutas de ejecución)?", options: ["Caja negra", "Caja blanca (estructural)", "Pruebas funcionales", "Pruebas exploratorias"], correct: "B" },
+        { text: "¿Cuál de los siguientes es un ejemplo de prueba NO FUNCIONAL?", options: ["Prueba de funcionalidad de login", "Prueba de rendimiento", "Prueba de validación de datos", "Prueba de casos de uso"], correct: "B" },
+        { text: "En la planificación de pruebas, el documento que especifica cómo, cuándo, dónde y quién probará se denomina:", options: ["Caso de prueba", "Informe de incidentes", "Plan de pruebas maestro", "Especificación de requisitos"], correct: "C" },
+        { text: "Propósito principal de la planificación de pruebas:", options: ["Ejecutar todas las pruebas posibles", "Definir estrategia, responsables, tiempos y casos de prueba", "Corregir errores encontrados", "Instalar el ambiente de producción"], correct: "B" },
+        { text: "¿Qué elementos debe incluir una estrategia de pruebas?", options: ["Solo los casos de prueba", "El enfoque general, fases y clases de prueba", "Únicamente las herramientas a usar", "El presupuesto del proyecto"], correct: "B" },
+        { text: "¿Cuál de las siguientes es una técnica de estimación de esfuerzo para pruebas?", options: ["Análisis de puntos funcionales", "Diagrama de Gantt", "Pruebas de humo", "Revisión de código"], correct: "A" },
+        { text: "¿Qué representa el 'triángulo de la calidad' en el contexto de pruebas y gestión de proyectos?", options: ["La relación entre alcance, tiempo, costo y recursos", "Los tres niveles de pruebas", "Las tres técnicas de estimación", "Los tres tipos de ambientes"], correct: "A" },
+        { text: "Característica fundamental del ambiente de pruebas (entorno de testing):", options: ["Debe ser idéntico al ambiente de desarrollo", "Debe residir en el mismo computador del desarrollador", "Debe ser un espacio seguro y aislado de producción", "Debe usar direcciones IP en lugar de nombres de dominio"], correct: "C" },
+        { text: "Según buenas prácticas, ¿qué privilegios deben tener los desarrolladores en el ambiente de pruebas?", options: ["Acceso completo de modificación", "Acceso de solo lectura", "Ningún privilegio de modificación (solo el administrador despliega)", "Acceso de administrador"], correct: "C" },
+        { text: "¿Quién debe instalar, actualizar o desplegar las versiones en el ambiente de pruebas?", options: ["El desarrollador directamente", "El usuario final", "El administrador del ambiente de pruebas", "El cliente"], correct: "C" },
+        { text: "¿Cuál de los siguientes es un ejemplo de actividad estática de pruebas?", options: ["Ejecutar un caso de prueba en Selenium", "Revisar el código fuente (walkthrough o inspección)", "Probar una API con Postman", "Ejecutar una prueba de carga con JMeter"], correct: "B" },
+        { text: "Las pruebas de regresión tienen como objetivo principal:", options: ["Validar nuevas funcionalidades", "Verificar que cambios recientes no hayan afectado funcionalidades existentes", "Medir el rendimiento", "Probar la seguridad del sistema"], correct: "B" },
+        { text: "El principio 'Los defectos tienden a agruparse' significa que:", options: ["Los errores se distribuyen uniformemente en el código", "La mayoría de los defectos se concentran en pocos módulos o áreas críticas", "Los defectos solo aparecen al final del ciclo", "Las pruebas deben ser completamente aleatorias"], correct: "B" },
+        { text: "¿Qué elemento NO debe estar presente en un ambiente de pruebas ideal?", options: ["Control de versiones", "Herramientas de desarrollo como IDEs (compiladores, editores de código)", "Nombres de dominio distintos a producción", "Estrictos controles de cambio"], correct: "B" },
+        { text: "Una mala estimación del tiempo y esfuerzo en pruebas puede provocar:", options: ["Mayor calidad del software", "Cumplimiento exacto de plazos", "Incumplimiento de plazos y omisión de pruebas necesarias", "Reducción automática de defectos"], correct: "C" },
+        { text: "La estrategia de pruebas 'analítica' se caracteriza por:", options: ["Basarse en riesgos y análisis formal", "Seguir un estándar rígido", "Adaptarse continuamente en entornos ágiles", "Depender exclusivamente de la opinión de stakeholders"], correct: "A" },
+        { text: "¿Qué tipo de prueba valida que el sistema cumple con los criterios de aceptación definidos por el cliente?", options: ["Prueba de unidad", "Prueba de integración", "Prueba de sistema", "Prueba de aceptación"], correct: "D" },
+        { text: "Conclusión principal del material sobre pruebas de software:", options: ["Las pruebas solo son necesarias al final del proyecto", "El testing reduce riesgos, mejora la calidad y debe planificarse desde etapas tempranas", "Las pruebas deben ser siempre manuales", "Las pruebas no aportan valor añadido"], correct: "B" },
+        // nuevas preguntas para completar 40 (hasta la 60)
+        { text: "Según Myers, ¿por qué critica las definiciones tradicionales como 'demostrar que el programa funciona correctamente'?", options: ["Porque son muy caras", "Porque solo muestran lo esperado y no ayudan a encontrar errores ocultos", "Porque requieren automatización", "Porque no se pueden medir"], correct: "B" },
+        { text: "¿Qué aporta el testing al ciclo de desarrollo según la visión moderna?", options: ["Solo retrasa la entrega", "Pensar lo inimaginable y preparar productos para escenarios extremos", "Eliminar la necesidad de documentación", "Reemplazar las pruebas de aceptación"], correct: "B" },
+        { text: "¿Cuál es una de las ventajas de automatizar las pruebas?", options: ["Elimina por completo los defectos", "Detectar efectos colaterales (regresiones) en cada cambio", "Hacer pruebas exploratorias", "Sustituir al tester humano"], correct: "B" },
+        { text: "Las pruebas de sistema tienen como objetivo:", options: ["Probar solo un componente", "Ejercitar profundamente el sistema completo y sus interfaces con otros sistemas", "Validar la interfaz de usuario exclusivamente", "Realizar pruebas de caja blanca a nivel de métodos"], correct: "B" },
+        { text: "Dentro de los tipos de pruebas estructurales (caja blanca) se incluye:", options: ["Cobertura de sentencias y decisiones", "Pruebas de usabilidad", "Pruebas de carga", "Pruebas de humo"], correct: "A" },
+        { text: "¿Cuál es una entrada clave del proceso de planificación de pruebas?", options: ["El código fuente compilado", "Las necesidades de negocio, requisitos y criterios de aceptación", "El manual de usuario final", "Las actas de reuniones de cierre"], correct: "B" },
+        { text: "¿Qué función cumple el plan de pruebas maestro respecto a la trazabilidad?", options: ["Permite gestionar la trazabilidad de requisitos y medir el avance", "Solo describe la herramienta de automatización", "Reemplaza a los casos de prueba", "No tiene relación con los requisitos"], correct: "A" },
+        { text: "En la estimación de pruebas, el método 'Planning Poker' es:", options: ["Una técnica de desarrollo ágil para estimar esfuerzo colaborativamente", "Un juego de apuestas", "Una métrica de cobertura", "Un tipo de prueba de carga"], correct: "A" },
+        { text: "¿Por qué el ambiente de pruebas debe utilizar nombres de dominio (no direcciones IP) diferentes a producción?", options: ["Para ahorrar costos", "Para evitar confusión del personal de pruebas y mezclar entornos", "Porque las IP son más seguras", "Para cumplir ISO 9001"], correct: "B" },
+        { text: "¿Cuál es una consecuencia de que los desarrolladores tengan acceso de modificación en el ambiente de pruebas?", options: ["Acelera la corrección de errores", "Puede generar cambios en configuración no informados e invalidar ciclos de prueba", "Mejora la colaboración", "Es una práctica recomendada por ISTQB"], correct: "B" },
+        { text: "Las pruebas de humo (smoke testing) se caracterizan por:", options: ["Ser pruebas profundas y detalladas", "Ser un conjunto de pruebas básicas para verificar que la build es estable y merece pruebas más rigurosas", "Realizarse solo en producción", "Medir el rendimiento bajo estrés"], correct: "B" },
+        { text: "¿Qué estrategia de pruebas se basa en la opinión y expectativas de los stakeholders (clientes, usuarios)?", options: ["Estratégica analítica", "Estratégica consultiva", "Estratégica dinámica", "Estratégica estándar"], correct: "B" },
+        { text: "Según el material, una versión se instala en producción solo después de:", options: ["Ser aprobada por el CEO", "Haber sido instalada y probada exitosamente en ambiente de pruebas integrales", "Pasar pruebas unitarias", "Ser revisada por un abogado"], correct: "B" }
+    ];
+
+    // Combinar ambas listas: primeras 20 ISO, siguientes 40 teoría
+    const allQuestions = [...isoQuestions, ...theoryQuestions];
+    console.log("Total preguntas generadas:", allQuestions.length); // debe ser 60
+
+    let userAnswers = JSON.parse(localStorage.getItem("exam60_answers")) || {};
+
+    function saveAnswer(qIndex, selectedLetter) {
+        userAnswers[qIndex] = selectedLetter;
+        localStorage.setItem("exam60_answers", JSON.stringify(userAnswers));
+        updateStatus(qIndex, selectedLetter);
+    }
+
+    function updateStatus(qIndex, selectedLetter) {
+        const q = allQuestions[qIndex];
+        const isCorrect = (selectedLetter === q.correct);
+        const statusDiv = document.getElementById(`status-${qIndex}`);
+        if (statusDiv) {
+            if (selectedLetter) {
+                if (isCorrect) {
+                    statusDiv.innerHTML = `✅ Correcto (${q.correct})`;
+                    statusDiv.className = "status status-correct";
+                } else {
+                    statusDiv.innerHTML = `❌ Incorrecto. La respuesta correcta es ${q.correct}`;
+                    statusDiv.className = "status status-incorrect";
+                }
+            } else {
+                statusDiv.innerHTML = "⚪ Sin responder";
+                statusDiv.className = "status";
+            }
+        }
+        const radios = document.querySelectorAll(`input[name="q${qIndex}"]`);
+        radios.forEach(radio => {
+            if (radio.value === selectedLetter) radio.checked = true;
+            else radio.checked = false;
+        });
+    }
+
+    function renderQuestions() {
+        const container = document.getElementById("questionsContainer");
+        container.innerHTML = "";
+        allQuestions.forEach((q, idx) => {
+            const card = document.createElement("div");
+            card.className = "question-card";
+            const qNumber = idx + 1;
+            const tagLabel = idx < 20 ? "📌 ISO" : "🧪 Testing";
+            card.innerHTML = `
+                <div class="question-header">
+                    <span class="q-num">${qNumber}</span>
+                    <span class="q-tag">${tagLabel}</span>
+                </div>
+                <div class="question-text">${escapeHtml(q.text)}</div>
+                <div class="options">
+                    ${q.options.map((opt, optIdx) => {
+                        const letter = String.fromCharCode(65 + optIdx);
+                        return `<label class="opt">
+                                    <input type="radio" name="q${idx}" value="${letter}" data-index="${idx}" data-letter="${letter}">
+                                    <span><strong>${letter})</strong> ${escapeHtml(opt)}</span>
+                                </label>`;
+                    }).join('')}
+                </div>
+                <div id="status-${idx}" class="status">⚪ Sin responder</div>
+            `;
+            container.appendChild(card);
+        });
+
+        // vincular eventos
+        for (let i = 0; i < allQuestions.length; i++) {
+            const radios = document.querySelectorAll(`input[name="q${i}"]`);
+            radios.forEach(radio => {
+                radio.addEventListener("change", (e) => {
+                    const selected = e.target.value;
+                    saveAnswer(i, selected);
+                });
+            });
+            if (userAnswers[i]) {
+                const saved = userAnswers[i];
+                const radioToCheck = document.querySelector(`input[name="q${i}"][value="${saved}"]`);
+                if (radioToCheck) radioToCheck.checked = true;
+                updateStatus(i, saved);
+            }
+        }
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function resetAll() {
+        userAnswers = {};
+        localStorage.removeItem("exam60_answers");
+        renderQuestions();
+    }
+
+    document.getElementById("resetBtn").addEventListener("click", resetAll);
+    renderQuestions();
+</script>
+</body>
+</html>
+```
